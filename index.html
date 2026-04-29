@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FITCHECK — AI Outfit Rater</title>
+  <meta name="description" content="Upload your fit. Get a brutal score out of 100. Get AI style recommendations." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>" />
+</head>
+<body>
+
+<!-- ===== INTERACTIVE WAVES BACKGROUND (full-page, from React component) ===== -->
+<canvas id="wavesBackground"></canvas>
+<!-- ===== CURSOR DOT (from React component) ===== -->
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- ===== FLOATING PILL NAVIGATION ===== -->
+<nav class="navbar" id="navbar">
+  <a href="#" class="nav-logo" id="navLogo">FITCHECK</a>
+  <div class="nav-pill" id="navPill">
+    <a href="#how">HOW IT WORKS</a>
+    <a href="#scanner">FIT SCANNER</a>
+  </div>
+  <div class="nav-socials">
+    <a href="#" aria-label="Instagram">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a href="#" aria-label="Twitter">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l11.7 16H20L8.3 4H4z"/><path d="M4 20l6.8-8M13.2 12L20 4"/></svg>
+    </a>
+    <a href="#" aria-label="TikTok">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+    </a>
+  </div>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ===== TYPOGRAPHIC HERO SECTION ===== -->
+<section class="hero" id="hero">
+
+  <div class="hero-headline">
+    <h1>
+      <span class="word" style="animation-delay:0.1s">RATE</span>
+      <span class="word" style="animation-delay:0.25s">YOUR</span>
+      <span class="word" style="animation-delay:0.4s">FIT.</span>
+    </h1>
+  </div>
+  <div class="hero-divider"></div>
+  <div class="hero-meta">
+    <div class="hero-meta-left">
+      <span class="meta-label">BASED IN</span>
+      <span class="meta-value">THE FUTURE</span>
+    </div>
+    <div class="hero-meta-center">
+      <!-- Rotating Scroll Indicator -->
+      <div class="scroll-indicator" id="scrollIndicator">
+        <svg viewBox="0 0 150 150" width="144" height="144">
+          <defs>
+            <path id="circlePath" d="M 75, 75 m -60, 0 a 60,60 0 1,1 120,0 a 60,60 0 1,1 -120,0"/>
+          </defs>
+          <text class="scroll-text">
+            <textPath href="#circlePath">SCROLL DOWN • SCROLL DOWN • SCROLL DOWN • </textPath>
+          </text>
+        </svg>
+        <div class="scroll-arrow">↓</div>
+      </div>
+    </div>
+    <div class="hero-meta-right">
+      <span class="meta-label">AI-POWERED</span>
+      <span class="meta-value">OUTFIT<br>RATING</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SKEWED MARQUEE SECTION ===== -->
+<section class="marquee-section">
+  <div class="marquee-skew">
+    <div class="marquee-row marquee-row-1">
+      <div class="marquee-track">
+        <span>FITCHECK • OUTFIT ROAST • STYLE RATING • LEVEL UP • </span>
+        <span>FITCHECK • OUTFIT ROAST • STYLE RATING • LEVEL UP • </span>
+        <span>FITCHECK • OUTFIT ROAST • STYLE RATING • LEVEL UP • </span>
+      </div>
+    </div>
+    <div class="marquee-row marquee-row-2">
+      <div class="marquee-track reverse">
+        <span>GET SCORED • BRUTAL FEEDBACK • ADD TO CART • </span>
+        <span>GET SCORED • BRUTAL FEEDBACK • ADD TO CART • </span>
+        <span>GET SCORED • BRUTAL FEEDBACK • ADD TO CART • </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section class="how-section" id="how">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">HOW IT WORKS</span>
+      <h2 class="section-title">THREE STEPS TO<br>LEVEL UP YOUR FIT.</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card reveal">
+        <span class="step-number">01</span>
+        <h3>UPLOAD YOUR FIT</h3>
+        <p>Full frame or mirror selfie — AI analyzes your style, colors, and proportions automatically.</p>
+        <div class="step-tags">
+          <span class="tag">STYLE DETECT</span>
+          <span class="tag">BODY MAP</span>
+        </div>
+      </div>
+      <div class="step-card reveal">
+        <span class="step-number">02</span>
+        <h3>GET SCORED</h3>
+        <p>AI gives you a brutally honest score out of 100 based on coordination, vibe, and fit.</p>
+        <div class="step-tags">
+          <span class="tag">BRUTAL RATING</span>
+          <span class="tag">AI CRITIQUE</span>
+        </div>
+      </div>
+      <div class="step-card reveal">
+        <span class="step-number">03</span>
+        <h3>LEVEL UP</h3>
+        <p>Get specific recommendations on what to add, drop, or swap to elevate your look.</p>
+        <div class="step-tags">
+          <span class="tag">SHOPPING LIST</span>
+          <span class="tag">STYLE UPGRADE</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== AI FIT SCANNER ===== -->
+<section class="scanner-section" id="scanner">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">AI STYLIST</span>
+      <h2 class="section-title">THE FIT SCANNER.</h2>
+    </div>
+    <div class="scanner-layout">
+      <!-- Upload Area -->
+      <div class="scanner-upload" id="scannerUpload">
+        <div class="upload-placeholder" id="uploadPlaceholder">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#FF4D00" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+          <h3>DROP YOUR FIT HERE</h3>
+          <p>Upload a clear photo of your outfit to get rated.</p>
+          <label class="upload-btn-large" for="photoUpload">BROWSE FILES</label>
+          <input type="file" id="photoUpload" accept="image/*" hidden />
+        </div>
+        <div class="upload-preview" id="uploadPreview" style="display:none">
+          <img id="previewImg" alt="Your uploaded photo" />
+          <button class="remove-upload" id="removeUpload">✕</button>
+        </div>
+        <button class="analyze-btn" id="analyzeBtn" disabled>ANALYZE FIT ↗</button>
+      </div>
+
+      <!-- Results Area -->
+      <div class="scanner-results" id="scannerResults">
+        <div class="results-idle" id="resultsIdle">
+          <p>AWAITING UPLOAD...</p>
+        </div>
+        
+        <div class="results-active" id="resultsActive" style="display:none;">
+          <div class="score-container">
+            <div class="score-ring">
+              <svg viewBox="0 0 100 100"><circle class="bg-circle" cx="50" cy="50" r="45"></circle><circle class="progress-circle" cx="50" cy="50" r="45" id="scoreCircle"></circle></svg>
+              <span class="score-number" id="scoreNumber">0</span>
+            </div>
+            <h3 id="scoreLabel">ROASTING...</h3>
+          </div>
+          
+          <div class="feedback-container">
+            <h4>AI CRITIQUE</h4>
+            <p id="aiFeedback">Analyzing the coordination, silhouette, and vibe...</p>
+          </div>
+
+          <div class="recommendations-container" id="recommendationsContainer" style="display:none;">
+            <h4>RECOMMENDED ADDITIONS</h4>
+            <ul class="rec-list" id="recList">
+              <!-- Generated via JS -->
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GIANT CTA ===== -->
+<section class="cta-section" id="cta">
+  <div class="container">
+    <div class="reveal">
+      <h2 class="cta-headline">LEVEL<br>UP.</h2>
+      <a href="#scanner" class="cta-btn-large" id="ctaBtn">
+        SCAN YOUR FIT
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer" id="footer">
+  <div class="container">
+    <div class="footer-left">
+      <span class="footer-copy">© 2026 FITCHECK</span>
+    </div>
+    <div class="footer-right">
+      <a href="#">INSTAGRAM</a>
+      <a href="#">TWITTER</a>
+      <a href="#">TIKTOK</a>
+      <a href="#">PRIVACY</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== DR. DRAKE CHATBOT ===== -->
+<div class="chatbot-container" id="chatbotContainer">
+  <div class="chatbot-header" id="chatbotHeader">
+    <div class="chatbot-title">
+      <span class="bot-status"></span>
+      DR. DRAKE
+    </div>
+    <button class="chatbot-toggle" id="chatbotToggle">_</button>
+  </div>
+  <div class="chatbot-messages" id="chatbotMessages">
+    <div class="chat-message bot-message">
+      <p>Yoo what's good fam? I'm Dr. Drake. Drop your fit in the scanner and let's talk about that drip.</p>
+    </div>
+  </div>
+  <div class="chatbot-input-area">
+    <input type="text" id="chatInput" placeholder="Ask Dr. Drake..." autocomplete="off" />
+    <button id="chatSend">↗</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
